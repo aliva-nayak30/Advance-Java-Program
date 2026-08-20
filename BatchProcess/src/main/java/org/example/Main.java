@@ -16,14 +16,14 @@ public class Main {
             Connection con = DriverManager.getConnection(url, user, password);
             PreparedStatement prt = con.prepareStatement("insert into student values(?,?,?)");
 
-            prt.setInt(1, st1.id);       // parameterIndex 1
-            prt.setString(2, st1.name);  // parameterIndex 2
-            prt.setString(3, st1.course);// parameterIndex 3
+            prt.setInt(1, st1.id);
+            prt.setString(2, st1.name);
+            prt.setString(3, st1.course);
             prt.addBatch();
 
-            prt.setInt(1, 40);            // parameterIndex 1
-            prt.setString(2, "Raman");    // parameterIndex 2
-            prt.setString(3, "AiMl");  // parameterIndex 3
+            prt.setInt(1, 40);
+            prt.setString(2, "Raman");
+            prt.setString(3, "AiMl");
             prt.addBatch();
 
             int[] rows = prt.executeBatch();

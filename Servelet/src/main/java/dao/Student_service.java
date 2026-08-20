@@ -10,11 +10,7 @@ public class Student_service {
     static {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/st1",
-                    "root",
-                    "Aliva2005@"
-            );
+            con = DriverManager.getConnection("jdbc:mysql://localhost:3306/st1", "root", "Aliva2005@");
         } catch (ClassNotFoundException | SQLException e) {
             throw new RuntimeException(e);
         }
