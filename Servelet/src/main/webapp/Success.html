@@ -1,0 +1,841 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1e293b;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        height: 75px;
+        padding: 0 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: white;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo-icon {
+        font-size: 32px;
+    }
+
+    .logo h2 {
+        color: #174a8b;
+        font-size: 22px;
+    }
+
+    .logo span {
+        font-size: 11px;
+        color: #777;
+    }
+
+    nav {
+        display: flex;
+        gap: 30px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #333;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    nav a:hover {
+        color: #174a8b;
+    }
+
+    .apply-btn,
+    .primary-btn {
+        background: #174a8b;
+        color: white;
+        border: none;
+        padding: 13px 24px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .apply-btn:hover,
+    .primary-btn:hover {
+        background: #0d3567;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 570px;
+        padding: 80px 7%;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        background: #f4f8fd;
+    }
+
+    .hero-text {
+        width: 50%;
+    }
+
+    .small-title {
+        color: #174a8b;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+        line-height: 1.1;
+        margin: 20px 0;
+    }
+
+    .hero h1 span {
+        color: #174a8b;
+    }
+
+    .hero-description {
+        max-width: 560px;
+        color: #64748b;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .outline-btn {
+        background: transparent;
+        color: #174a8b;
+        border: 1px solid #174a8b;
+        padding: 13px 24px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .hero-image {
+        width: 50%;
+    }
+
+    .hero-image img {
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* STATS */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: #174a8b;
+        color: white;
+        padding: 35px 8%;
+        text-align: center;
+    }
+
+    .stat-box {
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stat-box:last-child {
+        border: none;
+    }
+
+    .stat-box h2 {
+        font-size: 32px;
+        margin-bottom: 5px;
+    }
+
+    .stat-box p {
+        opacity: 0.8;
+    }
+
+    /* ABOUT */
+    .about {
+        display: flex;
+        align-items: center;
+        gap: 70px;
+        padding: 100px 8%;
+    }
+
+    .about-image,
+    .about-text {
+        width: 50%;
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .about-text h2 {
+        font-size: 40px;
+        line-height: 1.2;
+        margin: 15px 0 25px;
+    }
+
+    .about-text h2 span {
+        color: #174a8b;
+    }
+
+    .about-text p:not(.small-title) {
+        color: #64748b;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+
+    /* COURSES */
+    .courses {
+        background: #f5f8fc;
+        padding: 90px 8%;
+    }
+
+    .section-heading {
+        text-align: center;
+    }
+
+    .section-heading h2 {
+        font-size: 40px;
+        margin: 15px 0;
+    }
+
+    .section-heading h2 span {
+        color: #174a8b;
+    }
+
+    .section-heading > p:last-child {
+        color: #64748b;
+    }
+
+    .course-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-top: 50px;
+    }
+
+    .course-card {
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        transition: 0.3s;
+    }
+
+    .course-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .course-icon {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .course-card h3 {
+        font-size: 21px;
+        margin-bottom: 12px;
+    }
+
+    .course-card p {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .course-card button {
+        background: none;
+        border: none;
+        color: #174a8b;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* WHY US */
+    .why-us {
+        padding: 90px 8%;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-top: 50px;
+    }
+
+    .feature-card {
+        display: flex;
+        gap: 20px;
+        padding: 30px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        border-color: #174a8b;
+        transform: translateY(-5px);
+    }
+
+    .feature-icon {
+        font-size: 35px;
+    }
+
+    .feature-card h3 {
+        margin-bottom: 8px;
+    }
+
+    .feature-card p {
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta {
+        background: #174a8b;
+        color: white;
+        text-align: center;
+        padding: 75px 20px;
+    }
+
+    .cta h2 {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+
+    .cta p {
+        opacity: 0.85;
+        margin-bottom: 25px;
+    }
+
+    .cta button {
+        background: white;
+        color: #174a8b;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+        background: #101c2d;
+        color: white;
+        padding: 60px 8% 20px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 60px;
+    }
+
+    .footer-logo {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .footer-about p,
+    .footer-contact p {
+        color: #aeb7c4;
+        line-height: 1.7;
+        margin-bottom: 12px;
+    }
+
+    .footer-links a {
+        display: block;
+        color: #aeb7c4;
+        text-decoration: none;
+        margin-bottom: 12px;
+    }
+
+    .footer-links a:hover {
+        color: white;
+    }
+
+    .footer-container h3 {
+        margin-bottom: 20px;
+    }
+
+    .copyright {
+        text-align: center;
+        border-top: 1px solid #344052;
+        margin-top: 45px;
+        padding-top: 20px;
+        color: #8d98a8;
+        font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+        nav {
+            display: none;
+        }
+
+        .hero {
+            flex-direction: column;
+        }
+
+        .hero-text,
+        .hero-image {
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+        }
+
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .stat-box {
+            border: none;
+        }
+
+        .about {
+            flex-direction: column;
+        }
+
+        .about-image,
+        .about-text {
+            width: 100%;
+        }
+
+        .course-container {
+            grid-template-columns: 1fr;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+
+        .footer-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .apply-btn {
+            display: none;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">🎓</div>
+
+        <div>
+            <h2>UniVerse</h2>
+            <span>UNIVERSITY</span>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#campus">Campus</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="apply-btn">
+        Apply Now
+    </button>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <p class="small-title">
+            WELCOME TO UNIVERSE UNIVERSITY
+        </p>
+
+        <h1>
+            Learn Today.
+            <br>
+            <span>Lead Tomorrow.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover a world of knowledge, innovation and
+            opportunities. Build your skills and create a
+            successful future with us.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn">
+                Explore Courses
+            </button>
+
+            <button class="outline-btn">
+                Learn More →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img
+                src="https://images.unsplash.com/photo-1562774053-701939374585"
+                alt="University Campus">
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>15K+</h2>
+        <p>Students</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>500+</h2>
+        <p>Faculty</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>50+</h2>
+        <p>Programs</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>95%</h2>
+        <p>Placement Rate</p>
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="about-image">
+
+        <img
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1"
+                alt="Students">
+
+    </div>
+
+
+    <div class="about-text">
+
+        <p class="small-title">
+            ABOUT OUR UNIVERSITY
+        </p>
+
+        <h2>
+            Empowering Students Through
+            <span>Quality Education</span>
+        </h2>
+
+        <p>
+            We believe education is more than just textbooks
+            and examinations. Our university provides students
+            with the knowledge, skills and confidence required
+            to succeed in the real world.
+        </p>
+
+        <p>
+            With experienced faculty, modern infrastructure and
+            industry-focused programs, we prepare students for
+            tomorrow's challenges.
+        </p>
+
+        <button class="primary-btn">
+            Discover More →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+
+    <div class="section-heading">
+
+        <p class="small-title">
+            OUR PROGRAMS
+        </p>
+
+        <h2>
+            Explore Our
+            <span>Popular Courses</span>
+        </h2>
+
+        <p>
+            Choose from a wide range of programs designed
+            for your future career.
+        </p>
+
+    </div>
+
+
+    <div class="course-container">
+
+        <div class="course-card">
+
+            <div class="course-icon">💻</div>
+
+            <h3>Computer Science</h3>
+
+            <p>
+                Learn programming, software development,
+                artificial intelligence and modern technologies.
+            </p>
+
+            <button>
+                View Program →
+            </button>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <div class="course-icon">📊</div>
+
+            <h3>Business Management</h3>
+
+            <p>
+                Develop leadership, management and
+                entrepreneurship skills for your career.
+            </p>
+
+            <button>
+                View Program →
+            </button>
+
+        </div>
+
+
+        <div class="course-card">
+
+            <div class="course-icon">🔬</div>
+
+            <h3>Science & Technology</h3>
+
+            <p>
+                Explore research, innovation and
+                emerging technologies.
+            </p>
+
+            <button>
+                View Program →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="why-us" id="campus">
+
+    <div class="section-heading">
+
+        <p class="small-title">
+            WHY CHOOSE US
+        </p>
+
+        <h2>
+            Everything You Need To
+            <span>Succeed</span>
+        </h2>
+
+    </div>
+
+
+    <div class="features">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🎓</div>
+
+            <div>
+                <h3>Expert Faculty</h3>
+
+                <p>
+                    Learn from experienced professors
+                    and industry professionals.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🏫</div>
+
+            <div>
+                <h3>Modern Campus</h3>
+
+                <p>
+                    Smart classrooms, advanced labs
+                    and modern infrastructure.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">💼</div>
+
+            <div>
+                <h3>Placement Support</h3>
+
+                <p>
+                    Get career guidance and connect
+                    with leading companies.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🌎</div>
+
+            <div>
+                <h3>Global Exposure</h3>
+
+                <p>
+                    International programs and
+                    opportunities for students.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+
+    <h2>
+        Start Your Journey With Us
+    </h2>
+
+    <p>
+        Your future begins with the right education.
+    </p>
+
+    <button>
+        Apply For Admission →
+    </button>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+
+            <div class="footer-logo">
+                🎓 UniVerse
+            </div>
+
+            <p>
+                Empowering students through education,
+                innovation and opportunities.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#campus">Campus</a>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <h3>Contact Us</h3>
+
+            <p>📍 Bhubaneswar, Odisha</p>
+            <p>📞 +91 98765 43210</p>
+            <p>✉️ info@universe.edu</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+        © 2026 UniVerse University. All Rights Reserved.
+    </div>
+
+</footer>

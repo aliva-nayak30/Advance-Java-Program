@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Portal - Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                    linear-gradient(135deg, #07111f, #102a43, #164e63);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* Background circles */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(0, 210, 255, 0.12);
+            top: -100px;
+            left: -100px;
+            filter: blur(5px);
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(0, 255, 180, 0.10);
+            bottom: -100px;
+            right: -80px;
+            filter: blur(5px);
+        }
+
+        .container {
+            width: 900px;
+            max-width: 92%;
+            min-height: 530px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 25px;
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                    0 25px 60px rgba(0, 0, 0, 0.45);
+
+            overflow: hidden;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        /* LEFT SIDE */
+
+        .welcome {
+            padding: 55px 45px;
+
+            background:
+                    linear-gradient(
+                            145deg,
+                            rgba(0, 214, 255, 0.16),
+                            rgba(0, 255, 170, 0.05)
+                    );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+
+            border-radius: 18px;
+
+            background: linear-gradient(
+                    135deg,
+                    #00d4ff,
+                    #00ffa3
+            );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: #06202d;
+
+            font-size: 27px;
+            font-weight: bold;
+
+            margin-bottom: 30px;
+
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.25);
+        }
+
+        .welcome h1 {
+            font-size: 42px;
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+        }
+
+        .welcome h1 span {
+            color: #00e5ff;
+        }
+
+        .welcome p {
+            color: #b8c9d6;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+            max-width: 350px;
+        }
+
+        .features {
+            margin-top: 35px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 15px;
+
+            color: #d8e6ed;
+
+            font-size: 14px;
+        }
+
+        .check {
+            width: 25px;
+            height: 25px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: rgba(0, 255, 170, 0.15);
+
+            color: #00ffa3;
+
+            font-size: 13px;
+        }
+
+        /* RIGHT SIDE */
+
+        .login-box {
+            padding: 55px 50px;
+
+            background: rgba(5, 15, 28, 0.45);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-box h2 {
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: #8fa7b8;
+
+            font-size: 14px;
+
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+
+            font-size: 13px;
+
+            color: #b9cbd6;
+
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 15px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #6e8798;
+
+            font-size: 15px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+
+            padding: 14px 15px 14px 43px;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            color: white;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #607686;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #00d9ff;
+
+            background: rgba(0, 217, 255, 0.06);
+
+            box-shadow:
+                    0 0 0 3px rgba(0, 217, 255, 0.08);
+        }
+
+        .login-options {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+            font-size: 13px;
+        }
+
+        .remember {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #91a6b5;
+        }
+
+        .remember input {
+            accent-color: #00d9ff;
+        }
+
+        .forgot {
+            color: #00d9ff;
+
+            text-decoration: none;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #00d9ff,
+                            #00ffa3
+                    );
+
+            color: #03202a;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow:
+                    0 12px 25px rgba(0, 217, 255, 0.18);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                    0 16px 30px rgba(0, 217, 255, 0.28);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .register-text {
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #8398a7;
+
+            font-size: 13px;
+        }
+
+        .register-text a {
+            color: #00d9ff;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        .security {
+            text-align: center;
+
+            margin-top: 30px;
+
+            font-size: 11px;
+
+            color: #627887;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 750px) {
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                display: none;
+            }
+
+            .login-box {
+                padding: 45px 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SECTION -->
+
+    <div class="welcome">
+
+        <div class="logo">
+            S
+        </div>
+
+        <h1>
+            Welcome to<br>
+            <span>Student Portal</span>
+        </h1>
+
+        <p>
+            Manage your academic journey from one simple place.
+            Sign in to access your student dashboard, information
+            and campus services.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="check">✓</div>
+                Secure student access
+            </div>
+
+            <div class="feature">
+                <div class="check">✓</div>
+                Manage your student profile
+            </div>
+
+            <div class="feature">
+                <div class="check">✓</div>
+                Easy and fast access
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN SECTION -->
+
+    <div class="login-box">
+
+        <h2>Sign in</h2>
+
+        <p class="login-subtitle">
+            Enter your student details to continue.
+        </p>
+
+
+        <!-- IMPORTANT:
+             action="login" connects to
+             @WebServlet("/login")
+        -->
+
+        <form action="login" method="post">
+
+            <!-- EMAIL -->
+
+            <div class="input-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        ✉
+                    </span>
+
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTRATION NUMBER -->
+
+            <div class="input-group">
+
+                <label for="regno">
+                    Registration Number
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        #
+                    </span>
+
+                    <input
+                            type="number"
+                            id="regno"
+                            name="regno"
+                            placeholder="Enter registration number"
+                            required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- OPTIONS -->
+
+            <div class="login-options">
+
+                <label class="remember">
+
+                    <input
+                            type="checkbox"
+                            name="remember"
+                    >
+
+                    Remember me
+
+                </label>
+
+                <a href="#" class="forgot">
+                    Forgot details?
+                </a>
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                    type="submit"
+                    class="login-btn"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+
+        <p class="register-text">
+
+            Don't have an account?
+
+            <a href="register.html">
+                Create account
+            </a>
+
+        </p>
+
+
+        <p class="security">
+            🔒 Your student information is securely protected.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
